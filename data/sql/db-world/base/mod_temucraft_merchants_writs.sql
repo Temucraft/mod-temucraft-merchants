@@ -800,8 +800,8 @@ INSERT INTO `creature_template_model` (`CreatureID`, `Idx`, `CreatureDisplayID`,
 INSERT INTO `creature` (`guid`, `id`, `map`, `zoneId`, `areaId`, `spawnMask`, `phaseMask`, `equipment_id`, `position_x`, `position_y`, `position_z`, `orientation`, `spawntimesecs`, `wander_distance`, `currentwaypoint`, `curhealth`, `curmana`, `MovementType`, `npcflag`, `unit_flags`, `dynamicflags`, `ScriptName`, `VerifiedBuild`, `Comment`) VALUES
 (@CampSpawn, @Camp, 0, 0, 0, 1, 1, 0, -9601.57, -1779.23, 52.70, 3.1, 300, 0, 0, 1, 0, 0, 0, 0, 0, '', 0, 'Three Corners: Azeroth Commerce Authority'),
 (@CampSpawn+1, @Camp+1, 0, 0, 0, 1, 1, 0, -9604.50, -1784.00, 52.70, 2.4, 300, 0, 0, 1, 0, 0, 0, 0, 0, '', 0, 'Three Corners: Azeroth Commerce Authority'),
-(@CampSpawn+2, @Camp+2, 1, 0, 0, 1, 1, 0, -520.00, -2650.00, 95.00, 0.3, 300, 0, 0, 1, 0, 0, 0, 0, 0, '', 0, 'Outside the Crossroads: Durotar Supply and Logistics'),
-(@CampSpawn+3, @Camp+3, 1, 0, 0, 1, 1, 0, -523.00, -2655.00, 95.00, 0.8, 300, 0, 0, 1, 0, 0, 0, 0, 0, '', 0, 'Outside the Crossroads: Durotar Supply and Logistics');
+(@CampSpawn+2, @Camp+2, 1, 0, 0, 1, 1, 0, -520.00, -2650.00, 95.90, 0.3, 300, 0, 0, 1, 0, 0, 0, 0, 0, '', 0, 'Outside the Crossroads: Durotar Supply and Logistics'),
+(@CampSpawn+3, @Camp+3, 1, 0, 0, 1, 1, 0, -523.00, -2655.00, 95.90, 0.8, 300, 0, 0, 1, 0, 0, 0, 0, 0, '', 0, 'Outside the Crossroads: Durotar Supply and Logistics');
 INSERT IGNORE INTO `npc_vendor` (`entry`, `slot`, `item`, `maxcount`, `incrtime`, `ExtendedCost`, `VerifiedBuild`) VALUES
 (@Camp+1, 0, 44235, 0, 0, 3003, 0),
 (@Camp+1, 0, 3609, 0, 0, 2998, 0),
@@ -1019,3 +1019,15 @@ INSERT IGNORE INTO `npc_vendor` (`entry`, `slot`, `item`, `maxcount`, `incrtime`
 (@Camp+3, 0, 41416, 0, 0, 3002, 0),
 (@Camp+3, 0, 41418, 0, 0, 3002, 0),
 (@Camp+3, 0, 45912, 0, 0, 3002, 0);
+
+-- Quest log header (QuestSortID): 0 shows as "Missing header!". Each writ goes under its profession's QuestSort.dbc
+-- header; Enchanting has none, so those use Reputation (-367), like the crates.
+UPDATE `quest_template` SET `QuestSortID` = -121 WHERE `ID` BETWEEN @Writ+0 AND @Writ+29; -- Blacksmithing
+UPDATE `quest_template` SET `QuestSortID` = -182 WHERE `ID` BETWEEN @Writ+30 AND @Writ+59; -- Leatherworking
+UPDATE `quest_template` SET `QuestSortID` = -181 WHERE `ID` BETWEEN @Writ+60 AND @Writ+89; -- Alchemy
+UPDATE `quest_template` SET `QuestSortID` = -304 WHERE `ID` BETWEEN @Writ+90 AND @Writ+119; -- Cooking
+UPDATE `quest_template` SET `QuestSortID` = -264 WHERE `ID` BETWEEN @Writ+120 AND @Writ+149; -- Tailoring
+UPDATE `quest_template` SET `QuestSortID` = -201 WHERE `ID` BETWEEN @Writ+150 AND @Writ+179; -- Engineering
+UPDATE `quest_template` SET `QuestSortID` = -367 WHERE `ID` BETWEEN @Writ+180 AND @Writ+196; -- Reputation (Enchanting has no quest log header)
+UPDATE `quest_template` SET `QuestSortID` = -373 WHERE `ID` BETWEEN @Writ+197 AND @Writ+226; -- Jewelcrafting
+UPDATE `quest_template` SET `QuestSortID` = -371 WHERE `ID` BETWEEN @Writ+227 AND @Writ+256; -- Inscription

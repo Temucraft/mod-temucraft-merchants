@@ -63,3 +63,7 @@ INSERT INTO `creature_questender` (`id`, `quest`) VALUES
 (@Camp, @CrateQuest+3),(@Camp+2, @CrateQuest+3),
 (@Camp, @CrateQuest+4),(@Camp+2, @CrateQuest+4),
 (@Camp, @CrateQuest+5),(@Camp+2, @CrateQuest+5);
+
+-- Quest log header: Reputation (QuestSort -367) instead of 0 ("Missing header!"); the crates pay Merchant's Favor
+-- and camp reputation.
+UPDATE `quest_template` SET `QuestSortID` = -367 WHERE `ID` BETWEEN @CrateQuest AND @CrateQuest+5;

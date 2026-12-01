@@ -19,7 +19,7 @@ INSERT INTO `creature` (`guid`, `id`, `map`, `zoneId`, `areaId`, `spawnMask`, `p
     `position_y`, `position_z`, `orientation`, `spawntimesecs`, `wander_distance`, `currentwaypoint`, `curhealth`, `curmana`,
     `MovementType`, `npcflag`, `unit_flags`, `dynamicflags`, `ScriptName`, `VerifiedBuild`, `Comment`) VALUES
 (@RewardSpawn, @RewardNpc, 0, 0, 0, 1, 1, 0, -9598.60, -1784.50, 52.70, 2.6, 300, 0, 0, 1, 0, 0, 0, 0, 0, '', 0, 'Three Corners: supply camp auctioneer'),
-(@RewardSpawn+1, @RewardNpc+1, 1, 0, 0, 1, 1, 0, -517.00, -2654.00, 95.00, 1.2, 300, 0, 0, 1, 0, 0, 0, 0, 0, '', 0, 'Outside the Crossroads: supply camp auctioneer');
+(@RewardSpawn+1, @RewardNpc+1, 1, 0, 0, 1, 1, 0, -517.00, -2654.00, 95.90, 1.2, 300, 0, 0, 1, 0, 0, 0, 0, 0, '', 0, 'Outside the Crossroads: supply camp auctioneer');
 
 -- More Merchant's Favor rewards: a ram and a kodo, and two mechanical pets
 INSERT IGNORE INTO `npc_vendor` (`entry`, `slot`, `item`, `maxcount`, `incrtime`, `ExtendedCost`, `VerifiedBuild`) VALUES
